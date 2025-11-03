@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактор Изображений</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🎨</div>
+                <h1>Redactor</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn-3d btn-primary" id="downloadBtn" disabled>
+                    <span class="btn-icon">💾</span>
+                    Скачать
+                </button>
+                <button class="btn-3d btn-secondary" id="resetBtn" disabled>
+                    <span class="btn-icon">🔄</span>
+                    Сброс
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar with Tools -->
+            <aside class="sidebar">
+                <div class="tool-section">
+                    <h3 class="section-title">
+                        <span class="title-icon">📂</span>
+                        Загрузка
+                    </h3>
+                    <label class="upload-box" for="imageInput">
+                        <div class="upload-icon">📸</div>
+                        <span class="upload-text">Выберите изображение</span>
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                    </label>
+                </div>
+
+                <div class="tool-section">
+                    <h3 class="section-title">
+                        <span class="title-icon">🎭</span>
+                        Фильтры
+                    </h3>
+                    <div class="filters-grid">
+                        <button class="filter-btn" data-filter="none">
+                            <span class="filter-preview" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)"></span>
+                            Оригинал
+                        </button>
+                        <button class="filter-btn" data-filter="grayscale">
+                            <span class="filter-preview" style="background: linear-gradient(135deg, #555 0%, #999 100%)"></span>
+                            Ч/Б
+                        </button>
+                        <button class="filter-btn" data-filter="sepia">
+                            <span class="filter-preview" style="background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%)"></span>
+                            Сепия
+                        </button>
+                        <button class="filter-btn" data-filter="invert">
+                            <span class="filter-preview" style="background: linear-gradient(135deg, #00f260 0%, #0575e6 100%)"></span>
+                            Инверсия
+                        </button>
+                        <button class="filter-btn" data-filter="blur">
+                            <span class="filter-preview" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)"></span>
+                            Размытие
+                        </button>
+                        <button class="filter-btn" data-filter="vintage">
+                            <span class="filter-preview" style="background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%)"></span>
+                            Винтаж
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3 class="section-title">
+                        <span class="title-icon">⚙️</span>
+                        Настройки
+                    </h3>
+                    
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">💡</span>
+                            Яркость
+                            <span class="control-value" id="brightnessValue">100%</span>
+                        </label>
+                        <input type="range" id="brightness" min="0" max="200" value="100" class="slider">
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">🌈</span>
+                            Контраст
+                            <span class="control-value" id="contrastValue">100%</span>
+                        </label>
+                        <input type="range" id="contrast" min="0" max="200" value="100" class="slider">
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">🎨</span>
+                            Насыщенность
+                            <span class="control-value" id="saturationValue">100%</span>
+                        </label>
+                        <input type="range" id="saturation" min="0" max="200" value="100" class="slider">
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">🔆</span>
+                            Оттенок
+                            <span class="control-value" id="hueValue">0°</span>
+                        </label>
+                        <input type="range" id="hue" min="0" max="360" value="0" class="slider">
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3 class="section-title">
+                        <span class="title-icon">🖌️</span>
+                        Инструменты
+                    </h3>
+                    <div class="tools-grid">
+                        <button class="tool-btn active" id="moveTool" data-tool="move" title="Перемещение">
+                            <span class="tool-icon">✋</span>
+                            <span class="tool-name">Обзор</span>
+                        </button>
+                        <button class="tool-btn" id="cropTool" data-tool="crop" title="Обрезка">
+                            <span class="tool-icon">✂️</span>
+                            <span class="tool-name">Обрезка</span>
+                        </button>
+                        <button class="tool-btn" id="drawTool" data-tool="draw" title="Рисование">
+                            <span class="tool-icon">✏️</span>
+                            <span class="tool-name">Рисовать</span>
+                        </button>
+                        <button class="tool-btn" id="textTool" data-tool="text" title="Текст">
+                            <span class="tool-icon">📝</span>
+                            <span class="tool-name">Текст</span>
+                        </button>
+                        <button class="tool-btn" id="stickerTool" data-tool="sticker" title="Стикеры">
+                            <span class="tool-icon">😀</span>
+                            <span class="tool-name">Стикеры</span>
+                        </button>
+                        <button class="tool-btn" id="shapeTool" data-tool="shape" title="Фигуры">
+                            <span class="tool-icon">■</span>
+                            <span class="tool-name">Фигуры</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-section" id="drawingOptions" style="display: none;">
+                    <h3 class="section-title">
+                        <span class="title-icon">🎨</span>
+                        Рисование
+                    </h3>
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">🎨</span>
+                            Цвет кисти
+                        </label>
+                        <input type="color" id="brushColor" value="#ff0000" class="color-picker">
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">📏</span>
+                            Размер кисти
+                            <span class="control-value" id="brushSizeValue">5px</span>
+                        </label>
+                        <input type="range" id="brushSize" min="1" max="50" value="5" class="slider">
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">💧</span>
+                            Прозрачность
+                            <span class="control-value" id="brushOpacityValue">100%</span>
+                        </label>
+                        <input type="range" id="brushOpacity" min="0" max="100" value="100" class="slider">
+                    </div>
+                    <button class="btn-3d btn-secondary" id="clearDrawing" style="width: 100%; margin-top: 10px;">
+                        <span class="btn-icon">🗑️</span>
+                        Очистить рисунок
+                    </button>
+                </div>
+
+                <div class="tool-section" id="textOptions" style="display: none;">
+                    <h3 class="section-title">
+                        <span class="title-icon">📝</span>
+                        Текст
+                    </h3>
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">✍️</span>
+                            Текст
+                        </label>
+                        <input type="text" id="textInput" placeholder="Введите текст" class="text-input">
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">🎨</span>
+                            Цвет текста
+                        </label>
+                        <input type="color" id="textColor" value="#000000" class="color-picker">
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">📏</span>
+                            Размер шрифта
+                            <span class="control-value" id="fontSizeValue">30px</span>
+                        </label>
+                        <input type="range" id="fontSize" min="10" max="100" value="30" class="slider">
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">🔤</span>
+                            Шрифт
+                        </label>
+                        <select id="fontFamily" class="select-input">
+                            <option value="Arial">Arial</option>
+                            <option value="Verdana">Verdana</option>
+                            <option value="Georgia">Georgia</option>
+                            <option value="Times New Roman">Times New Roman</option>
+                            <option value="Courier New">Courier New</option>
+                            <option value="Comic Sans MS">Comic Sans MS</option>
+                        </select>
+                    </div>
+                    <button class="btn-3d btn-primary" id="addTextBtn" style="width: 100%; margin-top: 10px;">
+                        <span class="btn-icon">➕</span>
+                        Добавить текст
+                    </button>
+                </div>
+
+                <div class="tool-section" id="cropOptions" style="display: none;">
+                    <h3 class="section-title">
+                        <span class="title-icon">✂️</span>
+                        Обрезка
+                    </h3>
+                    <p class="crop-hint">Выделите область для обрезки</p>
+                    <button class="btn-3d btn-success" id="applyCrop" style="width: 100%; margin-bottom: 10px;">
+                        <span class="btn-icon">✅</span>
+                        Применить обрезку
+                    </button>
+                    <button class="btn-3d btn-secondary" id="cancelCrop" style="width: 100%;">
+                        <span class="btn-icon">❌</span>
+                        Отмена
+                    </button>
+                </div>
+
+                <div class="tool-section" id="stickerOptions" style="display: none;">
+                    <h3 class="section-title">
+                        <span class="title-icon">😀</span>
+                        Стикеры
+                    </h3>
+                    <div class="stickers-grid" id="stickersGrid">
+                        <!-- Stickers will be populated by JS -->
+                    </div>
+                </div>
+
+                <div class="tool-section" id="shapeOptions" style="display: none;">
+                    <h3 class="section-title">
+                        <span class="title-icon">■</span>
+                        Фигуры
+                    </h3>
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">🔳</span>
+                            Тип фигуры
+                        </label>
+                        <div class="shape-type-grid">
+                            <button class="shape-type-btn active" data-shape="rectangle">■</button>
+                            <button class="shape-type-btn" data-shape="circle">●</button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">🎨</span>
+                            Цвет
+                        </label>
+                        <input type="color" id="shapeColor" value="#ff0000" class="color-picker">
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">💧</span>
+                            Заливка
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="shapeFilled">
+                            <span>Залить фигуру</span>
+                        </label>
+                    </div>
+                    <p class="crop-hint">Нарисуйте фигуру на холсте</p>
+                </div>
+
+                <div class="tool-section">
+                    <h3 class="section-title">
+                        <span class="title-icon">🔄</span>
+                        Трансформация
+                    </h3>
+                    <div class="transform-grid">
+                        <button class="transform-btn" id="rotateLeft" title="Повернуть влево">
+                            ↺
+                        </button>
+                        <button class="transform-btn" id="rotateRight" title="Повернуть вправо">
+                            ↻
+                        </button>
+                        <button class="transform-btn" id="flipHorizontal" title="Отразить горизонтально">
+                            ⇄
+                        </button>
+                        <button class="transform-btn" id="flipVertical" title="Отразить вертикально">
+                            ⇅
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3 class="section-title">
+                        <span class="title-icon">✨</span>
+                        Эффекты
+                    </h3>
+                    <button class="btn-3d btn-primary" id="pixelateBtn" style="width: 100%; margin-bottom: 10px;">
+                        <span class="btn-icon">🔲</span>
+                        Пикселизация
+                    </button>
+                    <button class="btn-3d btn-primary" id="glitchBtn" style="width: 100%;">
+                        <span class="btn-icon">⚡</span>
+                        Glitch эффект
+                    </button>
+                </div>
+
+                <div class="tool-section">
+                    <h3 class="section-title">
+                        <span class="title-icon">💾</span>
+                        Экспорт
+                    </h3>
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">📊</span>
+                            Формат
+                        </label>
+                        <select id="exportFormat" class="select-input">
+                            <option value="png">PNG</option>
+                            <option value="jpeg">JPEG</option>
+                            <option value="webp">WebP</option>
+                        </select>
+                    </div>
+                    <div class="control-group" id="qualityControl">
+                        <label class="control-label">
+                            <span class="label-icon">⭐</span>
+                            Качество
+                            <span class="control-value" id="qualityValue">90%</span>
+                        </label>
+                        <input type="range" id="quality" min="1" max="100" value="90" class="slider">
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <main class="canvas-area">
+                <div class="canvas-container" id="canvasContainer">
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">🖼️</div>
+                        <h2>Загрузите изображение</h2>
+                        <p>Выберите файл, чтобы начать редактирование</p>
+                        <div class="empty-features">
+                            <div class="feature-item">✨ Фильтры и эффекты</div>
+                            <div class="feature-item">🎨 Рисование и стикеры</div>
+                            <div class="feature-item">✂️ Обрезка и текст</div>
+                            <div class="feature-item">🔄 Трансформация</div>
+                        </div>
+                    </div>
+                    <canvas id="canvas"></canvas>
+                </div>
+
+                <!-- Info Panel -->
+                <div class="info-panel" id="infoPanel" style="display: none;">
+                    <div class="info-item">
+                        <span class="info-label">📐 Размер:</span>
+                        <span class="info-value" id="imageSize">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">📊 Формат:</span>
+                        <span class="info-value" id="imageFormat">-</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
